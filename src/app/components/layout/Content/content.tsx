@@ -11,6 +11,7 @@ export default function Content() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [cart, setCart] = useState<any[]>([]);
   const [opened, { open, close }] = useDisclosure(false);
+  const [selectedItems, setSelectedItems] = useState<string[]>([]);
   const [count, setCount] = useState(0);
 
   // Get filtered items based on selected category
@@ -88,7 +89,18 @@ export default function Content() {
             >
               <Card shadow="sm" padding="md" radius="md" withBorder onClick={() => {
                     setCart((prev) => [...prev, item]);
-                    setCount((old) => old + 1)
+                    setCount((old) => old + 1);
+                    setSelectedItems((prev) =>
+                            prev.includes(item.name)
+                            ? prev.filter((name) => name !== item.name) // remove if already selected
+                            : [...prev, item.name] // add if not selected
+                        );
+                }}
+                style={{
+                    cursor: "pointer",
+                    border: selectedItems.includes(item.name)
+                    ? "2px solid #339af0"
+                    : undefined,
                 }}>
                     <img 
                         src={item && item.image?item.image:""}
