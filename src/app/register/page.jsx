@@ -1,4 +1,4 @@
-'use client';
+
 
 import { TextInput, PasswordInput, Button, Paper, Title, Container } from '@mantine/core';
 import { Center } from '@mantine/core';
